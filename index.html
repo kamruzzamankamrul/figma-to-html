@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Figma Test</title>
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="style.css" />
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            keyframes: {
+              "move-images": {
+                "0%": { transform: "translateX(-100%) " },
+                "100%": { transform: "translateX(0)" },
+              },
+              "fade-in": {
+                "0%": { transform: "translateY(-80px)", opacity: "0" },
+                "50%": { transform: "translateY(-40px)", opacity: "0" },
+                "100%": { transform: "translateY(0)", opacity: "1" },
+              },
+                 // mobile nav animation
+           "slide-in": {
+              "0%": { transform: "translateX(-100%)", opacity: "0" },
+              "100%": { transform: "translateX(0)", opacity: "1" },
+
+            },
+            "slide-out": {
+              "0%": { transform: "translateX(0)", opacity: "1" },
+              "100%": { transform: "translateX(-100%)", opacity: "0" },
+            },
+          },
+            },
+            animation: {
+              "move-images": "move-images 1s ease-in-out forwards",
+              "fade-in-0": "fade-in 2s ease-in-out forwards",
+              "fade-in-200": "fade-in 2s .2s ease-in-out forwards",
+              "fade-in-400": "fade-in 2s .4s ease-in-out forwards",
+              // mobile nav animation
+          "slide-in": "slide-in 0.5s ease-out forwards",
+          "slide-out": "slide-out 0.5s ease-out forwards",
+            },
+         
+        },
+      };
+    </script>
+  </head>
+  <body class="bg-[#FFFFFF]">
+    <main>
+      <!-- Navbar -->
+      <header>
+        <nav class="flex lg:mx-24 items-center justify-between p-8">
+          <img
+            class="z-40 size-9 lg:size-14"
+            src="./images/Logo.svg"
+            alt="Logo"
+          />
+          <ul class="hidden lg:flex space-x-16 font-bold text-[16px] z-10">
+            <li><a href="#" class="text-red-500">Home</a></li>
+            <li><a href="#">Testimonial</a></li>
+            <li><a href="#">Features</a></li>
+            <li><a href="#">Downloads</a></li>
+
+            <li>
+              <a
+                href="#"
+                class="border border-slate-500 hover:bg-amber-600 hover:text-white transition-all delay-100 rounded-lg py-2 px-6"
+                >Contact</a
+              >
+            </li>
+          </ul>
+        </nav>
+      </header>
+
+      <nav>
+        <ul
+          id="mobNav"
+          class="hidden lg:hidden flex flex-col items-center justify-center gap-6 bg-[#fff9c6] absolute top-0 right-0 w-full h-screen z-20 animate-slide-out"
+        >
+          <li><a href="#" class="text-red-500 text-lg font-bold">Home</a></li>
+          <li><a href="#" class="text-lg font-bold">Testimonial</a></li>
+          <li><a href="#" class="text-lg font-bold">Features</a></li>
+          <li><a href="#" class="text-lg font-bold">Downloads</a></li>
+          <li>
+            <a
+              href="#"
+              class="border border-slate-500 hover:bg-amber-600 hover:text-white transition-all delay-100 rounded-lg py-2 px-6 text-lg font-bold"
+              >Contact</a
+            >
+          </li>
+        </ul>
+      </nav>
+
+      <!-- Navbar End -->
+      <!-- Hero Section -->
+      <section id="hero-section">
+        <div
+          class="flex flex-col items-center justify-center -mt-32 lg:mt-0 lg:flex-row lg:gap-28 xl:flex-row xl:mx-52 xl:gap-96 h-[calc(100vh-160px)] max-w-7xl"
+        >
+          <img
+            class="z-10 hidden lg:block"
+            src="./images/hero-image.svg"
+            alt="Hero Image"
+          />
+          <img
+            class="z-10 block lg:hidden"
+            src="./images/mobile-hero-Image.svg"
+            alt="Hero Image"
+          />
+
+          <div
+            class="  flex flex-col items-center justify-center lg:flex-col lg:items-start z-40 hero-text"
+          >
+            <h1
+              class="font-oleo-script w-[238px] text-3xl leading-[100%] lg:text-[60px] mb-6 lg:w-[446px] animate-fade-in-0"
+            >
+              Learn To Design Awesome Websites
+            </h1>
+            <p
+              class="mb-6 w-[340px] lg:w-[490px] subheading animate-fade-in-200 opacity-0 "
+            >
+              The best way to learn is to actually do it. You can find step by
+              step tutorials for web designing here
+            </p>
+            <button
+              class="bg-slate-900 text-white py-2.5 px-8 rounded-lg text-[16px] hover:bg-slate-700 delay-300 transition-all duration-200 btn animate-fade-in-400 opacity-0"
+            >
+              Learn More
+            </button>
+          </div>
+        </div>
+      </section>
+      <!-- Hero Section End -->
+      <!-- social media icons -->
+
+      <div
+        class="absolute bottom-3 left-1/2 -translate-x-1/2 flex justify-center gap-10 z-10 lg:bottom-7 lg:right-[100px] lg:left-auto lg:translate-x-0"
+      >
+        <a class="hover:scale-110 duration-300" href="#"
+          ><img src="./images/insta.svg" alt="Facebook"
+        /></a>
+        <a class="hover:scale-110 duration-300" href="#"
+          ><img src="./images/fb.svg" alt="Twitter"
+        /></a>
+        <a class="hover:scale-110 duration-300" href="#"
+          ><img src="./images/tweeter.svg" alt="Instagram"
+        /></a>
+      </div>
+    </main>
+    <!-- background image -->
+    <div class="hidden lg:block overflow-hidden">
+      <div>
+        <div class="absolute bottom-0 right-0">
+          <img src="./images/vector-1.svg" alt="Background" />
+        </div>
+      </div>
+      <div class="absolute inset-0">
+        <img
+          class="absolute h-screen top-0 left-0 z-0 animate-move-images"
+          src="./images/rectangle-6.svg"
+          alt="Background1"
+        />
+        <img
+          class="absolute h-screen top-0 left-0 -z-10 animate-move-images"
+          src="./images/rectangle-7.svg"
+          alt="Background2"
+        />
+        <img
+          class="absolute h-screen top-0 left-0 -z-20 animate-move-images"
+          src="./images/rectangle-8.svg"
+          alt="Background3"
+        />
+      </div>
+    </div>
+
+    <!-- mobile bg images -->
+
+    <img
+      class="block lg:hidden top-0 left-0 absolute z-30"
+      src="./images/bg-mobile-left.svg"
+      alt="left-bg"
+    />
+    <img
+      class="block lg:hidden bottom-0 right-0 absolute"
+      src="./images/bg-mobile-right.svg"
+      alt="right-bg"
+    />
+
+    <!--  mobile menu icon -->
+    <button id="menu">
+      <img
+        class="block lg:hidden top-0 right-0 absolute cursor-pointer z-30"
+        src="./images/menu-icon.svg"
+        alt="menu-icon"
+      />
+    </button>
+    <!-- mobile cross icon -->
+    <button id="cross" class="hidden">
+      <img
+        class="block lg:hidden top-0 right-0 absolute cursor-pointer z-30"
+        src="./images/cross-menu-icon.svg"
+        alt="cross icon"
+      />
+    </button>
+
+    <script src="./main.js"></script>
+  </body>
+</html>
